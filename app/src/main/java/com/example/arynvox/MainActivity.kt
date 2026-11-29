@@ -84,11 +84,11 @@ class MainActivity : ComponentActivity()
         }
     }
 
-    @Preview(showBackground =  true)
-    @Composable()
-    fun DisplayPreview(){
-        MainPage().Display()
-    }
+//    @Preview(showBackground =  true)
+//    @Composable()
+//    fun DisplayPreview(){
+//        MainPage().Display()
+//    }
 
     @Preview(showBackground = true)
     @Composable()
