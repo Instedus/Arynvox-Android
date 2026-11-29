@@ -11,10 +11,10 @@ import androidx.navigation.compose.rememberNavController
 
 class NavigationController {
 
-    fun ConstructScreens() : Map<String, ScreenView>{
-        return  mapOf(
-            "HomePage" to HomePage(),
-            "SettingsPage" to SettingsPage()
+    fun ConstructScreens() : List<ScreenView>{
+        return listOf(
+            HomePage(),
+            SettingsPage()
         )
     }
 

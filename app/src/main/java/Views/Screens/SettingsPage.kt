@@ -8,4 +8,8 @@ class SettingsPage : ScreenView{
     override fun Display() {
 
     }
+
+    override fun GetScreenPath(): String {
+        return "SettingsPage"
+    }
 }

@@ -8,4 +8,8 @@ class HomePage : ScreenView {
     override fun Display() {
 
     }
+
+    override fun GetScreenPath(): String {
+        return "HomePage"
+    }
 }

@@ -8,7 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 
 class NavHostBuilder (val navigationController: NavHostController,
-                      val navScreens : Map<String, ScreenView>,
+                      val navScreens : List<ScreenView>,
                       val modifier: Modifier
 ){
 
@@ -16,11 +16,11 @@ class NavHostBuilder (val navigationController: NavHostController,
     fun BuildHost(){
         NavHost(
             navController = this.navigationController,
-            startDestination = this.navScreens.entries.first().key,
+            startDestination = this.navScreens.first().GetScreenPath(),
             modifier
         ){
-            navScreens.forEach { (name, screen) ->
-                composable (name) {
+            navScreens.forEach { screen ->
+                composable (screen.GetScreenPath()) {
                     screen.Display()
                 }
             }
