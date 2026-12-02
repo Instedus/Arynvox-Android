@@ -1,4 +1,4 @@
-package com.example.arynvox.data.local
+package Entities
 
 import androidx.room.Dao
 import androidx.room.Insert

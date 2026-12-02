@@ -1,5 +1,7 @@
 package com.example.arynvox.data.local
 
+import Entities.MessageDao
+import Entities.MessageEntity
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room

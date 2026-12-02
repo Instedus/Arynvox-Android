@@ -36,11 +36,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.arynvox.R
 
-class WelcomePage(
-    private val onStart: () -> Unit = {},
-    private val onConnectToServer: () -> Unit = {},
-    private val onRestoreAccount: () -> Unit = {}
-) : ScreenView {
+class WelcomePage : ScreenView {
+
+    private fun Start(){
+
+    }
+
+    private fun ConnectToServer(){
+
+    }
+
+    private fun RestoreAccount(){
+
+    }
+
     @Composable
     override fun Display() {
         val accent = colorResource(R.color.purple_500)
@@ -92,7 +101,7 @@ class WelcomePage(
 
                 Spacer(Modifier.height(48.dp))
                 Button(
-                    onClick = onStart,
+                    onClick = {Start()},
                     modifier = Modifier.fillMaxWidth().height(54.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = accent)
                 ) {
@@ -100,14 +109,14 @@ class WelcomePage(
                 }
                 Spacer(Modifier.height(12.dp))
                 Button(
-                    onClick = onConnectToServer,
+                    onClick = {ConnectToServer()},
                     modifier = Modifier.fillMaxWidth().height(54.dp)
                 ) {
                     Text("Подключиться к серверу")
                 }
                 Spacer(Modifier.height(12.dp))
                 Button(
-                    onClick = onRestoreAccount,
+                    onClick = {RestoreAccount()},
                     modifier = Modifier.fillMaxWidth().height(54.dp)
                 ) {
                     Text("Восстановить доступ")

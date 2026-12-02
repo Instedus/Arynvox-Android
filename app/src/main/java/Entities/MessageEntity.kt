@@ -1,4 +1,4 @@
-package com.example.arynvox.data.local
+package Entities
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
