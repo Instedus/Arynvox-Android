@@ -3,12 +3,15 @@ package Services
 import Views.ScreenView
 import Views.Screens.ScreensProvider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 
 class ApplicationState {
+    private var currentScreenView by mutableStateOf<ScreenView>(
+        ScreensProvider.WelcomeScreen
+    )
 
-    private var currentScreenView : ScreenView = ScreensProvider.WelcomeScreen
-
-    @Composable
     fun ChangeState(screen : ScreenView){
         currentScreenView = screen
     }

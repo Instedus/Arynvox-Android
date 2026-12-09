@@ -29,14 +29,11 @@ object ScreensProvider {
 
     fun ConstrustScreen() : List<ScreenView>{
         return listOf(
-            ChatScreen,
-            ContactsScreen,
-            GroupsScreen,
             HomeScreen,
-            LoadingScreen,
-            MainScreen,
-            SettingsScreen,
-            WelcomeScreen
+            ChatScreen,
+            GroupsScreen,
+            ContactsScreen,
+            SettingsScreen
         )
     }
 }
