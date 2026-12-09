@@ -1,6 +1,7 @@
 package Views.Screens
 
 import Navigation.NavigationController
+import Services.ILogicProvider
 import Views.ScreenView
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -40,7 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.rememberNavController
 import com.example.arynvox.R
 
-class MainPage : ScreenView {
+class MainPage(provider: ILogicProvider) : ScreenView(provider) {
     @Composable
     @OptIn(ExperimentalMaterial3Api::class)
     override fun Display() {
@@ -87,7 +88,7 @@ class MainPage : ScreenView {
                     Box(Modifier.fillMaxSize(), Alignment.Center) {
                         Row() {
                             Button(onClick = {
-                                controller.navigate(HomePage().GetScreenPath())
+                                controller.navigate(ScreensProvider.HomeScreen.GetScreenPath())
                             }) {
                                 Icon(Icons.Filled.Home, contentDescription = null)
 //                                Text("home")
@@ -96,7 +97,7 @@ class MainPage : ScreenView {
                             Spacer(Modifier.width(5.dp))
 
                             Button(onClick = {
-                                controller.navigate(ChatPage())
+                                controller.navigate(ScreensProvider.ChatScreen.GetScreenPath())
                             }) {
                                 Icon(Icons.AutoMirrored.Filled.Chat, contentDescription = null)
                             }
@@ -104,7 +105,7 @@ class MainPage : ScreenView {
                             Spacer(Modifier.width(5.dp))
 
                             Button(onClick = {
-                                controller.navigate(GroupsPage())
+                                controller.navigate(ScreensProvider.GroupsScreen.GetScreenPath())
                             }) {
                                 Icon(Icons.Filled.Groups, contentDescription = null)
                             }
@@ -112,7 +113,7 @@ class MainPage : ScreenView {
                             Spacer(Modifier.width(5.dp))
 
                             Button( onClick = {
-                                controller.navigate(ContactsPage().GetScreenPath())
+                                controller.navigate(ScreensProvider.ContactsScreen.GetScreenPath())
                             }) {
                                 Icon(Icons.Filled.Contacts, contentDescription = null)
 //                                Text("contacts")
@@ -121,7 +122,7 @@ class MainPage : ScreenView {
                             Spacer(Modifier.width(5.dp))
 
                             Button(onClick = {
-                                controller.navigate(SettingsPage().GetScreenPath())
+                                controller.navigate(ScreensProvider.SettingsScreen.GetScreenPath())
                             }) {
                                 Icon(Icons.Filled.Settings, contentDescription = null)
 //                                Text("settings")
@@ -134,6 +135,10 @@ class MainPage : ScreenView {
             NavigationController().BuildController(Modifier.padding(innerPadding)
                 , controller)
         }
+    }
+
+    override fun InjectLogic(provider: ILogicProvider) {
+        TODO("Not yet implemented")
     }
 
     override fun GetScreenPath(): String {

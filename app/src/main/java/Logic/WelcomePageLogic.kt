@@ -1,17 +1,9 @@
 package Logic
 
-class WelcomePageLogic {
+import Services.ILogicProvider
 
-    open fun Start(){
-
-    }
-
-    open fun ConnectToServer(){
+class WelcomePageLogic : ILogicProvider{
+    override fun Execute() {
 
     }
-
-    open fun RestoreAccount(){
-
-    }
-
 }

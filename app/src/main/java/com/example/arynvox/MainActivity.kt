@@ -1,6 +1,7 @@
 package com.example.arynvox
 
 import Navigation.NavigationController
+import Services.ApplicationState
 import Views.ScreenView
 import Views.Screens.ChatPage
 import Views.Screens.ContactsPage
@@ -8,6 +9,7 @@ import Views.Screens.GroupsPage
 import Views.Screens.HomePage
 import Views.Screens.LoadingPage
 import Views.Screens.MainPage
+import Views.Screens.ScreensProvider
 import Views.Screens.SettingsPage
 import Views.Screens.WelcomePage
 import android.os.Bundle
@@ -61,13 +63,7 @@ import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity()
 {
-    enum class AppState{
-        Loading,
-        NeedsSetup,
-        Ready
-    }
-
-    private var appState by mutableStateOf(AppState.NeedsSetup)
+    open val AppState = ApplicationState()
 
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -75,11 +71,7 @@ class MainActivity : ComponentActivity()
         enableEdgeToEdge()
         setContent {
             ArynvoxTheme {
-                when(appState){
-                    AppState.NeedsSetup -> WelcomePage().Display()
-                    AppState.Loading -> LoadingPage().Display()
-                    AppState.Ready -> MainPage().Display()
-                }
+                AppState.Display()
             }
         }
     }
@@ -93,6 +85,6 @@ class MainActivity : ComponentActivity()
     @Preview(showBackground = true)
     @Composable()
     fun DisplayPreviewWelcomePage(){
-        WelcomePage().Display()
+        ScreensProvider.WelcomeScreen.Display()
     }
 }

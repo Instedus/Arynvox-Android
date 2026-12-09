@@ -2,6 +2,7 @@ package Navigation
 
 import Views.ScreenView
 import Views.Screens.HomePage
+import Views.Screens.ScreensProvider
 import Views.Screens.SettingsPage
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -12,10 +13,7 @@ import androidx.navigation.compose.rememberNavController
 class NavigationController {
 
     fun ConstructScreens() : List<ScreenView>{
-        return listOf(
-            HomePage(),
-            SettingsPage()
-        )
+        return ScreensProvider.ConstrustScreen()
     }
 
     @Composable

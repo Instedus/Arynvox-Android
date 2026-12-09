@@ -1,5 +1,6 @@
 package Views.Screens
 
+import Services.ILogicProvider
 import Views.ScreenView
 import android.widget.Button
 import androidx.compose.foundation.background
@@ -36,7 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.arynvox.R
 
-class WelcomePage : ScreenView {
+class WelcomePage(provider: ILogicProvider) : ScreenView(provider) {
 
     private fun Start(){
 
@@ -123,6 +124,10 @@ class WelcomePage : ScreenView {
                 }
             }
         }
+    }
+
+    override fun InjectLogic(provider: ILogicProvider) {
+        TODO("Not yet implemented")
     }
 
     override fun GetScreenPath(): String {
