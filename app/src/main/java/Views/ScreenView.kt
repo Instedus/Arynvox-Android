@@ -1,6 +1,5 @@
 package Views
 
-import Services.ILogicProvider
 import androidx.compose.runtime.Composable
 
 abstract class ScreenView(provider: ILogicProvider){
