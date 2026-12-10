@@ -2,13 +2,11 @@ package Views
 
 import androidx.compose.runtime.Composable
 
-abstract class ScreenView(provider: ILogicProvider){
+interface ScreenView{
     @Composable
-    abstract fun Display()
+    open fun Display()
 
-    abstract fun InjectLogic(provider: ILogicProvider)
-
-    abstract fun GetScreenPath() : String
+    open fun GetScreenPath() : String
 }
 
 interface ScreenViewParam<T>{

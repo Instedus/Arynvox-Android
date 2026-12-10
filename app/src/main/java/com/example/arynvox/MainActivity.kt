@@ -1,5 +1,6 @@
 package com.example.arynvox
 
+import Services.ApplicationState
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -11,13 +12,15 @@ import com.example.arynvox.ui.theme.ArynvoxTheme
 
 class MainActivity : ComponentActivity()
 {
+    private val appState : ApplicationState = ApplicationState()
+    
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             ArynvoxTheme {
-
+                appState.StartLifeTime()
             }
         }
     }
