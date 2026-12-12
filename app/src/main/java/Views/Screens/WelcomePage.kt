@@ -1,5 +1,9 @@
 package Views.Screens
 
+import Logic.OnBoarding.OnBoardingModel
+import Services.ApplicationState
+import Services.IState
+import Views.ScreenLogic
 import Views.ScreenView
 import android.widget.Button
 import androidx.compose.foundation.background
@@ -35,8 +39,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.arynvox.R
+import kotlinx.coroutines.CoroutineScope
 
-class WelcomePage : ScreenView {
+class WelcomePage(applicationState: ApplicationState, scope: CoroutineScope, logic: ScreenLogic) :
+    ScreenView(applicationState, scope, logic) {
+    override fun Matches(state: IState): Boolean {
+        return state is OnBoardingModel
+    }
+
     @Composable
     override fun Display() {
         val accent = colorResource(R.color.purple_500)
@@ -115,5 +125,4 @@ class WelcomePage : ScreenView {
     override fun GetScreenPath(): String {
         return "WelcomePage"
     }
-
 }

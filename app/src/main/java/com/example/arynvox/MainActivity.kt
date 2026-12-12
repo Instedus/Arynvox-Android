@@ -13,24 +13,35 @@ import com.example.arynvox.ui.theme.ArynvoxTheme
 import Logic.OnBoarding.OnBoardingModel
 import Views.ScreenLogic
 import Views.ScreenView
+import Views.Screens.InitializeScreens
+import Views.Screens.WelcomePage
 import android.view.Display
+import androidx.lifecycle.lifecycleScope
+import javax.inject.Inject
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity()
 {
-    private lateinit var appState : ApplicationState
+    @Inject
+    lateinit var screenLogic: ScreenLogic
 
-    private lateinit var screenLogic: ScreenLogic
-    
+    @Inject
+    lateinit var initializeScreens: InitializeScreens
+
+    @Inject
+    lateinit var applicationState: ApplicationState
+
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        appState = ApplicationState(ViewModelProvider(this).get(OnBoardingModel::class.java))
+        initializeScreens.Init(lifecycleScope)
 
         setContent {
             ArynvoxTheme {
-
+                screenLogic.Display()
             }
         }
     }

@@ -1,6 +1,8 @@
 package Views.Screens
 
 import Navigation.NavigationController
+import Services.ApplicationState
+import Views.ScreenLogic
 import Views.ScreenView
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -39,8 +41,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.rememberNavController
 import com.example.arynvox.R
+import kotlinx.coroutines.CoroutineScope
 
-class MainPage: ScreenView {
+class MainPage(applicationState: ApplicationState, scope: CoroutineScope, logic: ScreenLogic) :
+    ScreenView(applicationState, scope, logic) {
     @Composable
     @OptIn(ExperimentalMaterial3Api::class)
     override fun Display() {

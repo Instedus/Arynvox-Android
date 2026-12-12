@@ -1,12 +1,45 @@
 package Views
 
+import Services.ApplicationState
+import Services.IState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 
-interface ScreenView{
+abstract class ScreenView (private val applicationState: ApplicationState,
+                           private val scope: CoroutineScope,
+                           private val logic: ScreenLogic){
+    private var observationJob : Job? = null
+
+    protected abstract fun Matches(state: IState): Boolean
+
+    fun StartToObserv(){
+        if(observationJob?.isActive == true){
+            return
+        }
+
+        observationJob = scope.launch {
+            snapshotFlow { applicationState._currentState }
+                .collect { state ->
+                    if (Matches(state)) {
+                        OnSelected()
+                    }
+                }
+        }
+    }
+
+
+
     @Composable
-    open fun Display()
+    abstract fun Display()
 
-    open fun GetScreenPath() : String
+    abstract fun GetScreenPath() : String
+
+    fun OnSelected() : Unit{
+        logic.ChangeView(this)
+    }
 }
 
 interface ScreenViewParam<T>{

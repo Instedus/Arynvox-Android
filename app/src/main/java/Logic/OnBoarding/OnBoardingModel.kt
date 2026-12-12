@@ -12,8 +12,4 @@ class OnBoardingModel : IState, ViewModel() {
         private set
 
     var currentState = _currentState.asStateFlow()
-
-    override fun ChangeView(view: ScreenView): ScreenView {
-
-    }
 }
