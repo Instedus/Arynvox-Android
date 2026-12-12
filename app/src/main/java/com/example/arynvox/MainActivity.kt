@@ -8,19 +8,29 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.ViewModelProvider
 import com.example.arynvox.ui.theme.ArynvoxTheme
+import Logic.OnBoarding.OnBoardingModel
+import Views.ScreenLogic
+import Views.ScreenView
+import android.view.Display
 
 class MainActivity : ComponentActivity()
 {
-    private val appState : ApplicationState = ApplicationState()
+    private lateinit var appState : ApplicationState
+
+    private lateinit var screenLogic: ScreenLogic
     
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        appState = ApplicationState(ViewModelProvider(this).get(OnBoardingModel::class.java))
+
         setContent {
             ArynvoxTheme {
-                appState.StartLifeTime()
+
             }
         }
     }
