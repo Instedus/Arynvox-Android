@@ -1,7 +1,9 @@
 package Views.Screens
 
+import Logic.MainPage.MainPageModel
 import Navigation.NavigationController
 import Services.ApplicationState
+import Services.IState
 import Views.ScreenLogic
 import Views.ScreenView
 import androidx.compose.foundation.Image
@@ -45,6 +47,10 @@ import kotlinx.coroutines.CoroutineScope
 
 class MainPage(applicationState: ApplicationState, scope: CoroutineScope, logic: ScreenLogic) :
     ScreenView(applicationState, scope, logic) {
+    override fun Matches(state: IState): Boolean {
+        return state is MainPageModel
+    }
+
     @Composable
     @OptIn(ExperimentalMaterial3Api::class)
     override fun Display() {

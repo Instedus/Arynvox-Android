@@ -1,6 +1,7 @@
 package Views
 
 import Services.ApplicationState
+import Services.IApplicationState
 import Services.IState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.snapshotFlow
@@ -8,7 +9,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
-abstract class ScreenView (private val applicationState: ApplicationState,
+abstract class ScreenView (private val applicationState: IApplicationState,
                            private val scope: CoroutineScope,
                            private val logic: ScreenLogic){
     private var observationJob : Job? = null
@@ -21,15 +22,14 @@ abstract class ScreenView (private val applicationState: ApplicationState,
         }
 
         observationJob = scope.launch {
-            snapshotFlow { applicationState._currentState }
+            snapshotFlow { applicationState.GetCurrentState() }
                 .collect { state ->
-                    if (Matches(state)) {
+                    if (Matches(state.value)) {
                         OnSelected()
                     }
                 }
         }
     }
-
 
 
     @Composable
