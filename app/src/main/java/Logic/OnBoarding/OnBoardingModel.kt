@@ -15,7 +15,6 @@ class OnBoardingModel : IState, ViewModel(), IApplicationState<IOnBoardingState>
     @Inject lateinit var onBoardingScreens: InitializeOnBoardingScreens
 
     private var _currentState = MutableStateFlow<IOnBoardingState>(IOnBoardingState.Welcome)
-        private set
 
     override var currentState = _currentState.asStateFlow()
 }
