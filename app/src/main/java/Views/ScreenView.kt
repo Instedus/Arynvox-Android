@@ -9,7 +9,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
-abstract class ScreenView (private val applicationState: IApplicationState,
+abstract class ScreenView (private val applicationState: IApplicationState<IState>,
                            private val scope: CoroutineScope,
                            private val logic: ScreenLogic){
     private var observationJob : Job? = null
@@ -22,12 +22,11 @@ abstract class ScreenView (private val applicationState: IApplicationState,
         }
 
         observationJob = scope.launch {
-            snapshotFlow { applicationState.GetCurrentState().value }
-                .collect { state ->
-                    if (Matches(state)) {
-                        OnSelected()
-                    }
+            applicationState.currentState.collect { state ->
+                if (Matches(state)) {
+                    OnSelected()
                 }
+            }
         }
     }
 
