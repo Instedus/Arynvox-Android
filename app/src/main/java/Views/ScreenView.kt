@@ -1,17 +1,15 @@
 package Views
 
-import Services.ApplicationState
 import Services.IApplicationState
 import Services.IState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 abstract class ScreenView (private val applicationState: IApplicationState<IState>,
                            private val scope: CoroutineScope,
-                           private val logic: ScreenLogic){
+                           private val logic: IScreenLogic){
     private var observationJob : Job? = null
 
     protected abstract fun Matches(state: IState): Boolean

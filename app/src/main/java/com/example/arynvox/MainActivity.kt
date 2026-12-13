@@ -8,14 +8,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.lifecycle.ViewModelProvider
 import com.example.arynvox.ui.theme.ArynvoxTheme
-import Logic.OnBoarding.OnBoardingModel
-import Views.ScreenLogic
-import Views.ScreenView
+import Views.MainAppScreensLogic
 import Views.Screens.InitializeScreens
-import Views.Screens.WelcomePage
-import android.view.Display
 import androidx.lifecycle.lifecycleScope
 import javax.inject.Inject
 import dagger.hilt.android.AndroidEntryPoint
@@ -24,7 +19,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : ComponentActivity()
 {
     @Inject
-    lateinit var screenLogic: ScreenLogic
+    lateinit var mainAppScreensLogic: MainAppScreensLogic
 
     @Inject
     lateinit var initializeScreens: InitializeScreens
@@ -41,7 +36,7 @@ class MainActivity : ComponentActivity()
 
         setContent {
             ArynvoxTheme {
-                screenLogic.Display()
+                mainAppScreensLogic.Display()
             }
         }
     }

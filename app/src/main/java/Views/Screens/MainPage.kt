@@ -4,7 +4,7 @@ import Logic.MainPage.MainPageModel
 import Navigation.NavigationController
 import Services.ApplicationState
 import Services.IState
-import Views.ScreenLogic
+import Views.MainAppScreensLogic
 import Views.ScreenView
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -45,7 +45,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.arynvox.R
 import kotlinx.coroutines.CoroutineScope
 
-class MainPage(applicationState: ApplicationState, scope: CoroutineScope, logic: ScreenLogic) :
+class MainPage(applicationState: ApplicationState, scope: CoroutineScope, logic: MainAppScreensLogic) :
     ScreenView(applicationState, scope, logic) {
     override fun Matches(state: IState): Boolean {
         return state is MainPageModel
