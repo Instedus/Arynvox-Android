@@ -22,9 +22,9 @@ abstract class ScreenView (private val applicationState: IApplicationState,
         }
 
         observationJob = scope.launch {
-            snapshotFlow { applicationState.GetCurrentState() }
+            snapshotFlow { applicationState.GetCurrentState().value }
                 .collect { state ->
-                    if (Matches(state.value)) {
+                    if (Matches(state)) {
                         OnSelected()
                     }
                 }

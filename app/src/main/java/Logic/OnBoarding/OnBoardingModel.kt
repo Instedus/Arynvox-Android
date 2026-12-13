@@ -7,12 +7,9 @@ import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-class OnBoardingModel : IState, ViewModel(), IApplicationState {
+class OnBoardingModel : IState, ViewModel(), IApplicationState<IOnBoardingState> {
     private var _currentState = MutableStateFlow<IOnBoardingState>(IOnBoardingState.Welcome)
         private set
 
-    var currentState = _currentState.asStateFlow()
-    override fun GetCurrentState(): MutableState<IState> {
-        return _currentState as MutableState<IState>
-    }
+    override var currentState = _currentState.asStateFlow()
 }
