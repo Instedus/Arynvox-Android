@@ -10,7 +10,9 @@ import javax.inject.Inject
 
 class OnBoardingModel : IState, ViewModel(), IApplicationState<IOnBoardingState> {
 
-    @Inject
+    @Inject lateinit var screenLogicOnBoardingModel : ScreenLogicOnBoardingModel
+
+    @Inject lateinit var onBoardingScreens: InitializeOnBoardingScreens
 
     private var _currentState = MutableStateFlow<IOnBoardingState>(IOnBoardingState.Welcome)
         private set
